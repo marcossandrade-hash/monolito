@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-br">
+
+<%- include("includes/headers"); %>
+
+<body>
+    <%- include("includes/navbar"); %>
+
+    <% const produto = locals.produto || { id: locals.produtoId }; %>
+
+    <div class="container">
+        <h1>Editar Produto <%= produto.id %></h1>
+
+        <form action="/produtos/atualizar" method="POST">
+            <input type="hidden" name="id" value="<%= produto.id %>">
+
+            <div class="mb-3">
+                <label for="referencia" class="form-label">Referência</label>
+                <input type="text" class="form-control" id="referencia" name="referencia" maxlength="100" value="<%= produto.referencia || '' %>" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="descricao" class="form-label">Descrição</label>
+                <input type="text" class="form-control" id="descricao" name="descricao" maxlength="200" value="<%= produto.descricao || '' %>">
+            </div>
+
+            <div class="mb-3">
+                <label for="preco" class="form-label">Preço</label>
+                <input type="number" class="form-control" id="preco" name="preco" maxlength="20" value="<%= produto.preco || '' %>">
+            </div>
+
+            <div class="mb-3">
+                <label for="estoque" class="form-label">Estoque</label>
+                <input type="number" class="form-control" id="estoque" name="estoque" maxlength="20" value="<%= produto.estoque || '' %>">
+            </div>
+
+            <button type="submit" class="btn btn-primary">Atualizar</button>
+            <a href="/produtos" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+
+    <%- include("includes/footer"); %>
+</body>
+
+</html>
