@@ -1,3 +1,7 @@
+
+
+
+
 @baseUrl = http://localhost:3000/api
 @id = 1
 
@@ -29,3 +33,63 @@ Content-Type: application/json
 
 ### Excluir contato
 DELETE {{baseUrl}}/contatos/{{id}}
+
+### Listar usuários
+GET {{baseUrl}}/usuarios
+
+### Buscar usuários por id
+GET {{baseUrl}}/usuarios/{{id}}
+
+### Criar usuário
+POST {{baseUrl}}/usuarios
+Content-Type: application/json
+
+{
+    "nome": "Maria Silva",
+    "email": "maria@email.com",
+    "senha": "1234"
+}
+
+### Atualizar usuário
+PUT {{baseUrl}}/usuarios/{{id}}
+Content-Type: application/json
+
+{
+    "nome": "Maria Silva Souza",
+    "email": "maria.souza@email.com",
+    "senha": "1234"
+}
+
+### Excluir usuário
+DELETE {{baseUrl}}/usuarios/{{id}}
+
+### Listar produtos
+GET {{baseUrl}}/produtos
+
+### Buscar produto por id
+GET {{baseUrl}}/produtos/{{id}}
+
+### Criar produto
+POST {{baseUrl}}/produtos
+Content-Type: application/json
+
+{
+    "referencia": "ABC123",
+    "descricao": "Fone de ouvido sem fio",
+    "preco": 100,
+    "estoque": 20
+}
+
+### Atualizar produto
+PUT {{baseUrl}}/produtos/{{id}}
+Content-Type: application/json
+
+{
+    "referencia": "ABC124",
+    "descricao": "Fone de ouvido com fio",
+    "preco": 90,
+    "estoque": 15
+}
+
+### Excluir produto
+DELETE {{baseUrl}}/produtos/{{id}}

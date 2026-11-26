@@ -56,7 +56,7 @@ const atualizar = async (req, res) => {
         }
 
         await produto.update({ referencia, descricao, preco, estoque });
-        req.flash("success", "Produtos atualizado com sucesso!");
+        req.flash("success", "Produto atualizado com sucesso!");
         res.redirect("/produtos");
     } catch (error) {
         console.error("Erro ao atualizar produto:", error);
@@ -69,12 +69,12 @@ const excluir = async (req, res) => {
         const produto = await Produtos.findByPk(req.params.id);
 
         if (!produto) {
-            req.flash("error", "Produtos não encontrado.");
+            req.flash("error", "Produto não encontrado.");
             return res.redirect("/produtos");
         }
 
         await produto.destroy();
-        req.flash("success", "Produtos excluído com sucesso!");
+        req.flash("success", "Produto excluído com sucesso!");
         res.redirect("/produtos");
     } catch (error) {
         console.error("Erro ao excluir produto:", error);
