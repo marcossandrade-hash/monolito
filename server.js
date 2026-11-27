@@ -36,6 +36,24 @@ app.use(function(req, res, next) {
   next();
 });
 
+// CORS: permite que o front-end React (Vite, porta 5173) chame a API a partir de outra origem.
+// Outras origens podem ser liberadas no .env, separadas por vírgula: CORS_ORIGIN=http://localhost:5173,http://meusite.com
+const origensPermitidas = (process.env.CORS_ORIGIN || 'http://localhost:5173,http://127.0.0.1:5173')
+  .split(',').map(origem => origem.trim());
+
+app.use('/api', function(req, res, next) {
+  const origem = req.headers.origin;
+  if (origensPermitidas.includes(origem)) {
+    res.setHeader('Access-Control-Allow-Origin', origem);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
+  // O navegador envia uma requisição OPTIONS ("preflight") antes de PUT/DELETE e de POST com JSON.
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
+
 app.use(web);
 app.use('/api', api);
 
